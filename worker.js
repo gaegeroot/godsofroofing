@@ -54,7 +54,7 @@ const parseShort = (entry) => {
     return { id, title, publishedAt };
 };
 
-export async function onRequestGet() {
+const getLatestShorts = async () => {
     const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
     let response;
 
@@ -84,4 +84,22 @@ export async function onRequestGet() {
             "X-Content-Type-Options": "nosniff",
         },
     });
-}
+};
+
+export default {
+    async fetch(request, env) {
+        const url = new URL(request.url);
+
+        if (url.pathname === "/api/latest-shorts") {
+            if (request.method !== "GET") {
+                return new Response("Method Not Allowed", {
+                    status: 405,
+                    headers: { Allow: "GET" },
+                });
+            }
+            return getLatestShorts();
+        }
+
+        return env.ASSETS.fetch(request);
+    },
+};
