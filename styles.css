@@ -1920,10 +1920,9 @@ h3 {
 .cta {
     position: relative;
     overflow: hidden;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(32px, 5vw, 72px);
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 5vw, 56px);
     background: var(--storm);
     color: #C2CCDC;
     border-radius: 32px;
@@ -1942,6 +1941,9 @@ h3 {
 
 .cta-copy {
     position: relative;
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
 }
 
 .cta h2 {
@@ -1952,14 +1954,16 @@ h3 {
     margin-top: 18px;
     font-size: 18px;
     color: #B4BFD1;
-    max-width: 460px;
+    max-width: 650px;
+    margin-inline: auto;
 }
 
 .cta-points {
     margin-top: 28px;
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 24px;
 }
 
 .cta-points li {
@@ -1967,6 +1971,7 @@ h3 {
     padding-left: 30px;
     color: #E3E8F1;
     font-size: 16px;
+    text-align: left;
 }
 
 .cta-points li::before {
@@ -1980,89 +1985,23 @@ h3 {
     background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10.5 2.6 2.5L14 7.5' fill='none' stroke='%23101826' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat;
 }
 
-.form {
+.booking-panel {
     position: relative;
+    z-index: 1;
+    width: 100%;
     background: var(--white);
     color: var(--ink-2);
     border-radius: var(--r-lg);
-    padding: clamp(22px, 3vw, 32px);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    padding: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
 }
 
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-}
-
-.form label {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-}
-
-.form input,
-.form select {
-    height: 48px;
-    padding: 0 14px;
+#my-cal-inline-disco {
+    width: 100%;
+    height: 492px;
+    min-height: 460px;
+    overflow: hidden;
     border-radius: 12px;
-    border: 1px solid var(--line-2);
-    background: var(--white);
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--ink);
-    transition: border-color .15s ease, box-shadow .15s ease;
-}
-
-.form select {
-    appearance: none;
-    -webkit-appearance: none;
-    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 8 4 4 4-4' fill='none' stroke='%235A6478' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center / 18px no-repeat;
-    padding-right: 40px;
-}
-
-.form select:invalid {
-    color: var(--muted);
-}
-
-.form input::placeholder {
-    color: var(--muted);
-}
-
-.form input:focus,
-.form select:focus {
-    outline: none;
-    border-color: var(--ink);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
-}
-
-.form .is-invalid {
-    border-color: var(--red);
-}
-
-.form button {
-    margin-top: 6px;
-}
-
-.form-status {
-    font-size: 14px;
-    color: var(--slate);
-    min-height: 1.4em;
-    text-align: center;
-}
-
-.form-status.is-error {
-    color: var(--red);
-}
-
-.form-status.is-success {
-    color: var(--green);
-    font-weight: 600;
 }
 
 /* ---------- Footer ---------- */
@@ -2255,6 +2194,11 @@ h3 {
         bottom: auto;
     }
 
+    #my-cal-inline-disco {
+        height: 950px;
+        min-height: 600px;
+    }
+
     .footer-inner {
         grid-template-columns: 1fr;
     }
@@ -2335,8 +2279,27 @@ h3 {
         grid-template-columns: 1fr;
     }
 
-    .form-row {
-        grid-template-columns: 1fr;
+    .cta {
+        padding: 28px 18px;
+        gap: 28px;
+        border-radius: 24px;
+    }
+
+    .cta-points {
+        flex-direction: column;
+        align-items: flex-start;
+        max-width: 360px;
+        margin-inline: auto;
+    }
+
+    .booking-panel {
+        padding: 6px;
+        border-radius: 18px;
+    }
+
+    #my-cal-inline-disco {
+        height: 770px;
+        min-height: 620px;
     }
 
     .faq-list summary {

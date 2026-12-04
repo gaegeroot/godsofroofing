@@ -151,71 +151,51 @@
         });
     });
 
-    /* ---------- Contact form ---------- */
-    const form = document.getElementById("contact-form");
-    const status = form.querySelector(".form-status");
-    const submitBtn = form.querySelector('button[type="submit"]');
+    /* ---------- Cal.com inline booking ---------- */
+    const bookingCalendar = document.getElementById("my-cal-inline-disco");
+    if (bookingCalendar) {
+        (function (C, A, L) {
+            const queue = (api, args) => api.q.push(args);
+            const doc = C.document;
+            C.Cal = C.Cal || function () {
+                const cal = C.Cal;
+                const args = arguments;
+                if (!cal.loaded) {
+                    cal.ns = {};
+                    cal.q = cal.q || [];
+                    const script = doc.createElement("script");
+                    script.src = A;
+                    doc.head.appendChild(script);
+                    cal.loaded = true;
+                }
+                if (args[0] === L) {
+                    const api = function () { queue(api, arguments); };
+                    const namespace = args[1];
+                    api.q = api.q || [];
+                    if (typeof namespace === "string") {
+                        cal.ns[namespace] = cal.ns[namespace] || api;
+                        queue(cal.ns[namespace], args);
+                        queue(cal, ["initNamespace", namespace]);
+                    } else {
+                        queue(cal, args);
+                    }
+                    return;
+                }
+                queue(cal, args);
+            };
+        })(window, "https://app.cal.com/embed/embed.js", "init");
 
-    const setStatus = (msg, type) => {
-        status.textContent = msg;
-        status.classList.remove("is-error", "is-success");
-        if (type) status.classList.add(`is-${type}`);
-    };
+        window.Cal("init", "disco", { origin: "https://app.cal.com" });
+        window.Cal.config = window.Cal.config || {};
+        window.Cal.config.forwardQueryParams = true;
 
-    form.querySelectorAll("input, select").forEach((field) => {
-        field.addEventListener("input", () => field.classList.remove("is-invalid"));
-    });
-
-    form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-
-        const fields = Array.from(form.querySelectorAll("input, select"));
-        const invalid = fields.filter((f) => !f.checkValidity());
-        fields.forEach((f) => f.classList.toggle("is-invalid", invalid.includes(f)));
-        if (invalid.length) {
-            setStatus("Please fill in the highlighted fields.", "error");
-            invalid[0].focus();
-            return;
-        }
-
-        const data = Object.fromEntries(new FormData(form).entries());
-        const endpoint = form.dataset.endpoint.trim();
-
-        // Option A: post to a form service / CRM webhook
-        if (endpoint) {
-            submitBtn.disabled = true;
-            setStatus("Sending…");
-            try {
-                const res = await fetch(endpoint, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json", Accept: "application/json" },
-                    body: JSON.stringify(data),
-                });
-                if (!res.ok) throw new Error(String(res.status));
-                form.reset();
-                setStatus("Thanks! We'll reach out within one business day to set up your call.", "success");
-            } catch (err) {
-                setStatus(`Something went wrong sending your request. Email us at ${form.dataset.email} instead.`, "error");
-            } finally {
-                submitBtn.disabled = false;
-            }
-            return;
-        }
-
-        // Option B (default): open the visitor's email app with the details filled in
-        const body = [
-            `Name: ${data.name}`,
-            `Company: ${data.company}`,
-            `Email: ${data.email}`,
-            `Phone: ${data.phone || "-"}`,
-            `Service area: ${data.area}`,
-            `Annual revenue: ${data.revenue}`,
-        ].join("\n");
-        const subject = `Strategy call request: ${data.company}`;
-        window.location.href =
-            `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        setStatus("Your email app should open with your details filled in. Just hit send.", "success");
-    });
+        window.Cal.ns.disco("inline", {
+            elementOrSelector: "#my-cal-inline-disco",
+            config: { layout: "month_view", useSlotsViewOnSmallScreen: "true" },
+            calLink: "godsofroofing/disco",
+        });
+        window.Cal.ns.disco("ui", { hideEventTypeDetails: false, layout: "month_view" });
+    }
 
     /* ---------- Footer year ---------- */
     const year = document.querySelector("[data-year]");
