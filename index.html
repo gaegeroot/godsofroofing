@@ -783,35 +783,9 @@
                         </ul>
                     </div>
 
-                    <!--
-            Form handling: set data-endpoint to a form service URL (e.g. Formspree, Basin, or your CRM's webhook)
-            and submissions will POST there. Leave it empty and the form opens the visitor's email app instead.
-          -->
-                    <form class="form" id="contact-form" data-endpoint="" data-email="hello@godsofroofing.com"
-                        novalidate>
-                        <div class="form-row">
-                            <label>Your name<input name="name" type="text" autocomplete="name" required></label>
-                            <label>Company<input name="company" type="text" autocomplete="organization"
-                                    required></label>
-                        </div>
-                        <div class="form-row">
-                            <label>Email<input name="email" type="email" autocomplete="email" required></label>
-                            <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-                        </div>
-                        <label>Service area<input name="area" type="text" placeholder="City, State" required></label>
-                        <label>Annual revenue
-                            <select name="revenue" required>
-                                <option value="" selected disabled>Select a range</option>
-                                <option>Under $500K</option>
-                                <option>$500K to $1M</option>
-                                <option>$1M to $3M</option>
-                                <option>$3M to $10M</option>
-                                <option>$10M+</option>
-                            </select>
-                        </label>
-                        <button class="btn btn-primary btn-lg btn-block" type="submit">Request my strategy call</button>
-                        <p class="form-status" role="status" aria-live="polite"></p>
-                    </form>
+                    <div class="booking-panel" role="region" aria-label="Book a strategy call">
+                        <div id="my-cal-inline-disco"></div>
+                    </div>
                 </div>
             </div>
         </section>
