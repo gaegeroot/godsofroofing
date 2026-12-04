@@ -197,6 +197,63 @@
         window.Cal.ns.disco("ui", { hideEventTypeDetails: false, layout: "month_view" });
     }
 
+    /* ---------- Latest YouTube Shorts ---------- */
+    const shortsGrid = document.querySelector("[data-shorts-grid]");
+    const shortsStatus = document.querySelector("[data-shorts-status]");
+
+    if (shortsGrid && shortsStatus) {
+        const makeShortCard = ({ id, title }) => {
+            const player = document.createElement("div");
+            player.className = "short-player";
+
+            const iframe = document.createElement("iframe");
+            iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1`;
+            iframe.title = `${title} — YouTube Short`;
+            iframe.loading = "lazy";
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.allowFullscreen = true;
+            player.append(iframe);
+
+            const copy = document.createElement("div");
+            copy.className = "short-card-copy";
+
+            const heading = document.createElement("h3");
+            heading.textContent = title;
+            copy.append(heading);
+
+            const card = document.createElement("article");
+            card.className = "short-card";
+            card.append(player, copy);
+            return card;
+        };
+
+        fetch("/api/latest-shorts", { headers: { Accept: "application/json" } })
+            .then((response) => {
+                if (!response.ok) throw new Error(`Shorts feed request failed (${response.status})`);
+                return response.json();
+            })
+            .then((data) => {
+                if (!Array.isArray(data.shorts)) throw new Error("Shorts feed response was invalid");
+
+                const shorts = data.shorts.filter((short) =>
+                    short
+                    && typeof short.id === "string"
+                    && /^[A-Za-z0-9_-]{11}$/.test(short.id)
+                    && typeof short.title === "string"
+                    && typeof short.publishedAt === "string"
+                );
+                shortsGrid.replaceChildren(...shorts.map(makeShortCard));
+                shortsStatus.hidden = shorts.length > 0;
+                if (!shorts.length) shortsStatus.textContent = "No recent Shorts are available right now.";
+            })
+            .catch((error) => {
+                console.error("Could not load the latest YouTube Shorts.", error);
+                shortsStatus.textContent = "The latest Shorts couldn't load right now. Please try again later.";
+                shortsStatus.hidden = false;
+            });
+    }
+
     /* ---------- Footer year ---------- */
     const year = document.querySelector("[data-year]");
     if (year) year.textContent = new Date().getFullYear();
